@@ -116,6 +116,10 @@ footer{padding:30px 20px;text-align:center;color:var(--muted);border-top:1px sol
 .contact-icons a{display:grid;place-items:center;width:64px;height:64px;font-size:1.8rem;background:var(--panel);border:1px solid var(--line);border-radius:14px;transition:border-color .2s,transform .2s}
 .contact-icons a:hover{border-color:var(--teal);transform:translateY(-3px)}
 
+.contact-icons .fa-envelope{color:var(--teal)}
+.contact-icons .fa-linkedin{color:#0a66c2}
+.contact-icons .fa-github{color:#fff}
+
 /* Arabic */
 [dir="rtl"] body{font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;line-height:1.85}
 [dir="rtl"] h1,[dir="rtl"] h2,[dir="rtl"] h3,[dir="rtl"] .role{font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;line-height:1.5}
