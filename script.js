@@ -48,3 +48,29 @@ async function typeTerminal() {
   }
 }
 if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) typeTerminal();
+
+// Language switch: English text lives in the page, Arabic in data-ar
+const langBtn = document.querySelector(".lang-btn");
+const translatable = [...document.querySelectorAll("[data-ar]")];
+const english = translatable.map(el => el.innerHTML);
+
+function setLanguage(lang) {
+  const ar = lang === "ar";
+  document.documentElement.lang = ar ? "ar" : "en";
+  document.documentElement.dir = ar ? "rtl" : "ltr";
+  translatable.forEach((el, i) => {
+    if (ar) el.textContent = el.dataset.ar;
+    else el.innerHTML = english[i];
+  });
+  langBtn.textContent = ar ? "English" : "العربية";
+  langBtn.lang = ar ? "en" : "ar";
+  onScroll();
+}
+
+langBtn.addEventListener("click", () => {
+  const next = document.documentElement.lang === "ar" ? "en" : "ar";
+  setLanguage(next);
+  try { localStorage.setItem("lang", next); } catch (e) {}
+});
+
+try { if (localStorage.getItem("lang") === "ar") setLanguage("ar"); } catch (e) {}
